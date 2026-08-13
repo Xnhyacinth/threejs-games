@@ -300,6 +300,15 @@
 </script>
 
 
+
+
+
+
+
+
+
+
+
 <!-- g1-deploy:back-home-button -->
 <style>
 #g1BackHome {
@@ -331,8 +340,20 @@
 (function(){
   var btn = document.getElementById('g1BackHome');
   if (!btn) return;
-  var href = btn.href;
-  btn.removeAttribute('href');
+  // 回站点根：对 http(s) 部署，去掉路径最后一段；对 file:// 回到文件目录
+  var root;
+  if (window.location.protocol === 'file:') {
+    var p = window.location.href;
+    root = p.slice(0, p.lastIndexOf('/') + 1);
+  } else {
+    // pathname 形如 /threejs-games/g1/codex/cp7.html
+    // 依次去掉文件名、模型子目录、游戏目录，回到站点根
+    var segs = window.location.pathname.split('/');
+    segs.pop(); // cp7.html
+    segs.pop(); // codex|kimi
+    segs.pop(); // g1|g7
+    root = window.location.origin + segs.join('/') + '/';
+  }
   var down = false, moved = false, ox = 0, oy = 0, lx = 0, ly = 0;
   btn.addEventListener('mousedown', function(e){
     down = true; moved = false;
@@ -351,8 +372,7 @@
   });
   window.addEventListener('mouseup', function(){
     if (down && !moved) {
-      // treat as click -> go home
-      window.location.href = href || './';
+      window.location.href = root;
     }
     down = false;
   });

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three.js 游戏实验室 · 零号竞技场 &amp; 符文前线</title>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --panel: #131a2b;
+    --line: #2a3550;
+    --text: #dfe8f7;
+    --dim: #8ba0c0;
+    --accent: #37e0ff;
+    --accent2: #ffb84d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #16203a 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 48px; }
+  header h1 {
+    font-size: 34px; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { color: var(--dim); margin-top: 10px; font-size: 15px; }
+  .game {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+  }
+  .game h2 { font-size: 24px; margin-bottom: 6px; }
+  .game .desc { color: var(--dim); font-size: 14px; margin-bottom: 20px; }
+  .models {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .model {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .model h3 { font-size: 17px; margin-bottom: 12px; color: var(--accent); }
+  .model .meta { font-size: 12px; color: var(--dim); margin-bottom: 12px; }
+  .rounds { display: flex; flex-wrap: wrap; gap: 10px; }
+  .rounds a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #1c2640;
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all .15s;
+  }
+  .rounds a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 32px; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Three.js 游戏实验室</h1>
+    <p>多轮生成式 3D 游戏基准的最终可玩产物 · 点击任意版本即可直接游玩（本地自包含 HTML）</p>
+  </header>
+
+  <section class="game">
+    <h2>零号竞技场 · Arena Zero</h2>
+    <p class="desc">第一人称 5v5 团队竞技射击（Three.js 单文件离线可玩）。含武器训练、3 张地图、确定性 AI、复活、战术投掷物、赛制与结算。展示两个模型各自最后 3 轮（第 5/6/7 轮）的演进。</p>
+    <div class="models">
+      <div class="model">
+        <h3>Codex · GPT-5.6-Sol</h3>
+        <p class="meta">最终全集分 27.5/49 = 56.1%</p>
+        <div class="rounds">
+          <a href="g1/codex/cp5.html">第 5 轮 · 主菜单与地图</a>
+          <a href="g1/codex/cp6.html">第 6 轮 · 战术投掷物</a>
+          <a href="g1/codex/cp7.html">第 7 轮 · 竞技赛制</a>
+        </div>
+      </div>
+      <div class="model">
+        <h3>Kimi · Kimi K3</h3>
+        <p class="meta">最终全集分 24.5/49 = 50.0%</p>
+        <div class="rounds">
+          <a href="g1/kimi/cp5.html">第 5 轮 · 主菜单与地图</a>
+          <a href="g1/kimi/cp6.html">第 6 轮 · 战术投掷物</a>
+          <a href="g1/kimi/cp7.html">第 7 轮 · 竞技赛制</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="game">
+    <h2>符文前线 · Rune Frontline</h2>
+    <p class="desc">3D 塔防（Three.js 单文件离线可玩）。含地图与基座建造、三塔经济升级、敌人与 Boss 波次、检查点战报与暂停倍速。展示两个模型各自最后 3 轮（第 7/8/9 轮）的演进。</p>
+    <div class="models">
+      <div class="model">
+        <h3>Codex · GPT-5.6-Sol</h3>
+        <p class="meta">最终全集分 6/10</p>
+        <div class="rounds">
+          <a href="g7/codex/cp7.html">第 7 轮 · 波次与 Boss</a>
+          <a href="g7/codex/cp8.html">第 8 轮 · 战役与检查点</a>
+          <a href="g7/codex/cp9.html">第 9 轮 · 最终整合</a>
+        </div>
+      </div>
+      <div class="model">
+        <h3>Kimi · Kimi K3</h3>
+        <p class="meta">最终全集分 5/10</p>
+        <div class="rounds">
+          <a href="g7/kimi/cp7.html">第 7 轮 · 波次与 Boss</a>
+          <a href="g7/kimi/cp8.html">第 8 轮 · 战役与检查点</a>
+          <a href="g7/kimi/cp9.html">第 9 轮 · 最终整合</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    生成式游戏基准评测 · 仅游戏本体公开，评测资料不公开 ·
+    <a href="https://github.com/Xnhyacinth" target="_blank" rel="noopener">github.com/Xnhyacinth</a>
+  </footer>
+</div>
+</body>
+</html>

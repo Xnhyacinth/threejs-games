@@ -6,9 +6,8 @@
 
 ### 零号竞技场 · Arena Zero（第一人称 5v5 团队竞技射击）
 
-- 第 5 轮 · 主菜单与地图：`g1/codex/cp5.html` / `g1/kimi/cp5.html`
-- 第 6 轮 · 战术投掷物：`g1/codex/cp6.html` / `g1/kimi/cp6.html`
-- 第 7 轮 · 竞技赛制：`g1/codex/cp7.html` / `g1/kimi/cp7.html`
+- 第 5 轮 · 主菜单与地图、第 6 轮 · 战术投掷物、第 7 轮 · 竞技赛制（codex / kimi 两版）：见 [Release: games-g1-2026-12](https://github.com/Xnhyacinth/threejs-games/releases/tag/games-g1-2026-12)（下载 `threejs-games-g1-html-2026-12.zip` 解压后本地打开）。
+- 大体积自包含 HTML 不纳入 Git 跟踪，Release 提供完整离线文件。
 
 ### 符文前线 · Rune Frontline（3D 塔防）
 
